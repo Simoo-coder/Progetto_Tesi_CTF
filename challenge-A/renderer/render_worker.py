@@ -133,7 +133,7 @@ def main():
     try:
         render(markdown_text)
 
-
+        # Serve per consentire al supervisor di terminare l'esecuzione senza essere ostacolato
         time.sleep(60)
 
     except Exception as e:

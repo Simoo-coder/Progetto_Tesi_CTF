@@ -142,7 +142,6 @@ def cleanup_active_jobs():
             )
 
 
-# Lettura pdf
 def read_pdf_from_container(container):
     command = [
         "python3",

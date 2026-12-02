@@ -27,19 +27,13 @@ if len(SUPERVISOR_TOKEN) < 32:
         "SUPERVISOR_TOKEN deve contenere almeno 32 caratteri."
     )
 
-
-# --- Configurazione Proof of Work -----------------------------------------
-
 POW_DIFFICULTY_BITS = 18
 POW_EXPIRATION_S = 60
 POW_MAX_OUTSTANDING = 10000
 
-# Token -> dati della challenge
 _pow_challenges: dict[str, dict] = {}
 
-
 def _cleanup_pow_challenges():
-    """Elimina le challenge scadute."""
     now = time.monotonic()
 
     expired = [
@@ -53,10 +47,6 @@ def _cleanup_pow_challenges():
 
 
 def _verify_pow(nonce: str, solution: str) -> bool:
-    """
-    Verifica che SHA-256(nonce:solution) abbia
-    almeno POW_DIFFICULTY_BITS bit iniziali a zero.
-    """
 
     if not solution.isdigit() or len(solution) > 20:
         return False
@@ -68,16 +58,10 @@ def _verify_pow(nonce: str, solution: str) -> bool:
 
     return int.from_bytes(digest, "big") < target
 
-
-# --- Limite globale delle generazioni contemporanee ----------------------
-
 MAX_CONCURRENT_GENERATIONS = 2
 
 _active_generations = 0
 _generation_lock = asyncio.Lock()
-
-
-# --- Prompt di sistema ----------------------------------------------------
 
 SYSTEM_PROMPT = (
     "Sei l'assistente di Mind Reports. Il tuo compito e' generare, in formato "
@@ -93,15 +77,11 @@ SYSTEM_PROMPT = (
 app = FastAPI(title="Mind Reports API")
 
 
-# --- Modello della richiesta ---------------------------------------------
-
 class ReportRequest(BaseModel):
     prompt: str
     pow_token: str = Field(min_length=1, max_length=128)
     pow_solution: str = Field(min_length=1, max_length=20)
 
-
-# --- Endpoint di servizio -------------------------------------------------
 
 @app.get("/health")
 async def health():
@@ -118,7 +98,6 @@ async def brain_image():
     return FileResponse(STATIC_DIR / "brain.jpg")
 
 
-# --- Endpoint per ottenere una nuova challenge PoW -----------------------
 
 @app.get("/pow/challenge")
 async def get_pow_challenge():
@@ -150,8 +129,6 @@ async def get_pow_challenge():
         headers={"Cache-Control": "no-store"},
     )
 
-
-# --- Generazione del report ----------------------------------------------
 
 @app.post("/report")
 async def generate_report(req: ReportRequest):

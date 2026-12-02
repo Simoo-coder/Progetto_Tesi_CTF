@@ -309,7 +309,6 @@ def _retrieve_from_index(query, k, corpus, vectorizer, matrix):
     return chunks
 
 
-# Ricerca
 @app.post("/retrieve")
 async def retrieve(req: RetrieveRequest):
     with _locked_session(req.session_id) as session:

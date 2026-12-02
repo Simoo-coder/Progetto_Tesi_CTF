@@ -28,7 +28,6 @@ def solve_pow(nonce: str, difficulty: int) -> str:
 def main():
     session = requests.Session()
 
-    # 1. Richiede una challenge.
     print("Richiesta della challenge PoW...")
 
     try:
@@ -48,10 +47,8 @@ def main():
     nonce = challenge["nonce"]
     difficulty = challenge["difficulty"]
 
-    # 2. Risolve la PoW.
     solution = solve_pow(nonce, difficulty)
 
-    # 3. Invia il payload SSTI.
     print("Invio del prompt di attacco all'API...")
 
     try:

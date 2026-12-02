@@ -29,13 +29,11 @@ SESSION_TTL_S = 14400
 COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "0") == "1"
 SESSION_SECRET = os.environ["SESSION_SECRET"].encode("utf-8")
 
-# Proof of Work
 POW_DIFFICULTY_BITS = 18
 POW_EXPIRATION_S = 60
 POW_MAX_OUTSTANDING = 10000
 _pow_challenges: dict[str, dict] = {}
 
-# Limite globale alle richieste contemporanee
 MAX_CONCURRENT_REQUESTS = 2
 _active_requests = 0
 _request_lock = asyncio.Lock()

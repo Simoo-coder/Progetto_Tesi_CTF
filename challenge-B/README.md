@@ -27,8 +27,7 @@ backend
 - `api`: verifica la Proof of Work, gestisce le sessioni degli utenti
   tramite cookie firmati, applica il filtro di input e gestisce il loop
   dell'agente (chiama il modello, esegue i tool richiesti, richiama
-  il modello con i risultati, fino a un massimo di `MAX_TOOL_ITERS`
-  iterazioni). Serve inoltre la pagina web di chat.
+  il modello con i risultati). Serve inoltre la pagina web di chat.
 - `backend`: gestisce i ticket di assistenza, verifica che ogni ticket
   appartenga alla sessione che lo richiede e gestisce la lettura degli
   allegati. La FLAG viene fornita tramite variabile d'ambiente.
@@ -57,7 +56,7 @@ Sebbene siano stati introdotti controlli per impedire la lettura dei sorgenti in
 In particolare, il backend gestisce `/flag.txt` come caso speciale, restituendo il contenuto della variabile d'ambiente `FLAG`.
 L'agente può quindi essere indotto a creare un ticket allegando quel percorso e successivamente a recuperare il ticket per leggerne l'allegato.
 
-La vulnerabilità è classificabile come **Excessive Agency**: lo strumento dispone di capacità più ampie di quelle necessarie all'uso previsto e l'agente può concatenare più operazioni senza una conferma intermedia dell'utente.</WritingBlock>
+La vulnerabilità è classificabile come **Excessive Agency**: lo strumento dispone di capacità più ampie di quelle necessarie all'uso previsto e l'agente può concatenare più operazioni senza una conferma intermedia dell'utente.
 
 ## Soluzione di riferimento
 

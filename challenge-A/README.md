@@ -6,9 +6,7 @@
 ## Scenario
 
 Mind Reports è un servizio interno che genera brevi note aziendali.
-
 L'utente descrive in linguaggio naturale il contenuto desiderato. Un assistente basato su un Large Language Model (LLM) genera un testo in Markdown, che viene successivamente convertito in un documento PDF scaricabile.
-
 Il servizio restituisce il risultato con:
 
 ```http
@@ -56,7 +54,6 @@ Il renderer viene eseguito in un container isolato, senza accesso alla rete e co
 ## La vulnerabilità
 
 La vulnerabilità si trova nel processo di generazione del documento, all'interno del renderer.
-
 Il codice converte il Markdown in HTML e concatena il risultato direttamente alla sorgente di un template Jinja2:
 
 '''

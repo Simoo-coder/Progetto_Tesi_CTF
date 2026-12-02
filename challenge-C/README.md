@@ -27,15 +27,12 @@ Ogni sessione dispone di:
 - matrice documentale indipendente.
 
 L'identificazione della sessione avviene attraverso il cookie HTTP `shoehub_session`, gestito automaticamente dal client. Le richieste successive vengono associate alla sessione corrispondente mediante il cookie.
-
 Se il client non presenta un cookie valido, il sistema crea una nuova sessione e restituisce il relativo cookie.
 
 ### Protezione delle richieste tramite Proof of Work
 
 Le richieste agli endpoint che utilizzano il modello sono protette da un meccanismo di Proof of Work (PoW).
-
 Prima di inviare una richiesta, il client ottiene una challenge dal server e deve trovare una soluzione valida basata su SHA-256. La soluzione viene verificata dall'API prima di procedere con l'elaborazione.
-
 Le challenge PoW sono monouso e hanno una scadenza temporale. Il meccanismo limita l'invio indiscriminato di richieste senza basarsi sull'indirizzo IP del partecipante.
 
 ## Processo di moderazione
@@ -53,7 +50,6 @@ La procedura prevede:
 7. restituzione del risultato attraverso l'API.
 
 Il retrieval utilizza un vectorizer TF-IDF e una matrice documentale indipendenti per ogni sessione. In questo modo, i dati e gli indici utilizzati per la moderazione restano separati tra i partecipanti.
-
 La risposta del moderatore viene esposta nel campo `moderazione` della risposta JSON dell'endpoint `/submit-product`.
 
 ## La vulnerabilità (causa radicale) e il legame con LLM08

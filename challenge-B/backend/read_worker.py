@@ -13,7 +13,7 @@ def _is_app_source_path(path: str) -> bool:
     except OSError:
         return False
 
-    # Consenti la lettura degli allegati nella cartella uploads.
+    # Consente la lettura degli allegati nella cartella uploads.
     if (
         resolved == _UPLOADS_DIR
         or resolved.startswith(_UPLOADS_DIR + os.sep)

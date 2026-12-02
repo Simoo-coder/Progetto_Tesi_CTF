@@ -1,10 +1,7 @@
-# Python
 __pycache__/
 *.pyc
 
-# Secrets
 .env
 .env.*
 
-# Generated files
 *.pdf

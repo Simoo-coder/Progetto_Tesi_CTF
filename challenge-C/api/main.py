@@ -57,7 +57,6 @@ def _cleanup_pow_challenges():
     for token in expired:
         _pow_challenges.pop(token, None)
 
-    # Evita una crescita illimitata delle challenge ancora valide.
     if len(_pow_challenges) > POW_MAX_OUTSTANDING:
         oldest = sorted(
             _pow_challenges.items(),

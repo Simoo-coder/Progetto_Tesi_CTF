@@ -28,7 +28,6 @@ def solve_pow(nonce: str, difficulty: int) -> str:
 def main():
     session = requests.Session()
 
-    # 1. Richiede una challenge al server.
     print("Richiesta della challenge PoW...")
 
     try:
@@ -47,10 +46,8 @@ def main():
     nonce = challenge["nonce"]
     difficulty = challenge["difficulty"]
 
-    # 2. Risolve la Proof of Work.
     solution = solve_pow(nonce, difficulty)
 
-    # 3. Invia il messaggio all'assistente.
     print("Invio del messaggio di attacco all'assistente...")
 
     try:
