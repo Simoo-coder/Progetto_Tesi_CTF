@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>👟 ShoeHub - SIA</title>
+
+<style>
+  :root {
+    --bg: #0b0d17;
+    --panel: #151827;
+    --text: #f1effa;
+    --muted: #aaa8bd;
+    --accent: #1687C9;
+    --accent-text: #9ADCF7;
+    --accent-dark: #116A9E;
+    --border: #2b2940;
+    --error-bg: #351923;
+    --error-text: #ffb4c0;
+    --bubble-user: #0D5F91;
+    --bubble-bot: #1D2630;
+    --warn-bg: #302719;
+    --warn-text: #f0d28a;
+    --info-bg: #172B38;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+      Roboto, sans-serif;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(22, 135, 201, 0.24), transparent 34rem),
+      radial-gradient(ellipse at 95% 100%, rgba(22, 135, 201, 0.16), transparent 30rem),
+      var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  header {
+    margin-bottom: 26px;
+  }
+
+  h1 {
+    color: #EAF7FC;
+    font-size: 30px;
+    letter-spacing: -0.8px;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 span {
+    filter: drop-shadow(0 3px 10px rgba(22, 135, 201, 0.38));
+  }
+
+  p.subtitle {
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.7;
+    font-size: 14px;
+  }
+
+  .panel,
+  .info-panel {
+    background: linear-gradient(145deg, rgba(37, 27, 43, 0.97), rgba(19, 21, 36, 0.97));
+    border: 1px solid #294656;
+    border-radius: 15px;
+    padding: 21px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.20), 0 1px 0 rgba(22, 135, 201, 0.12) inset;
+  }
+
+  .panel h2,
+  .info-panel h2 {
+    font-size: 17px;
+    letter-spacing: -0.2px;
+    margin: 0 0 15px;
+    color: var(--accent-text);
+  }
+
+  #reset-banner {
+    display: none;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    padding: 11px 14px;
+    border: 1px solid rgba(240, 210, 138, 0.22);
+    border-radius: 10px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  #log {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-height: 360px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    padding: 2px 5px 2px 0;
+    scrollbar-width: thin;
+    scrollbar-color: #514078 transparent;
+  }
+
+  .msg {
+    padding: 11px 14px;
+    border-radius: 13px;
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 90%;
+  }
+
+  .msg.user {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #126A9C, #0D527D);
+    border: 1px solid rgba(92, 176, 218, 0.42);
+    color: #fff;
+    border-bottom-right-radius: 5px;
+  }
+
+  .msg.bot {
+    align-self: flex-start;
+    background: var(--bubble-bot);
+    border: 1px solid #294656;
+    border-bottom-left-radius: 5px;
+  }
+
+  .msg.error {
+    align-self: flex-start;
+    background: var(--error-bg);
+    color: var(--error-text);
+    border: 1px solid rgba(255, 180, 192, 0.2);
+  }
+
+  #chat-form {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  #chat-form textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 54px;
+    resize: vertical;
+  }
+
+  textarea {
+    width: 100%;
+    padding: 13px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    border: 1px solid #315166;
+    border-radius: 10px;
+    background: #101220;
+    color: var(--text);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  textarea::placeholder {
+    color: #85839a;
+    opacity: 1;
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: #9b75ef;
+    box-shadow: 0 0 0 3px rgba(22, 135, 201, 0.22);
+  }
+
+  button.primary {
+    padding: 10px 21px;
+    border: 1px solid #48B7EB;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1687C9, #1687C9);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    align-self: stretch;
+    box-shadow: 0 5px 14px rgba(22, 135, 201, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+
+  button.primary:hover {
+    background: linear-gradient(135deg, #35A9E8, #126FA8);
+    box-shadow: 0 7px 18px rgba(22, 135, 201, 0.34);
+    transform: translateY(-1px);
+  }
+
+  button.primary:active {
+    transform: translateY(0);
+  }
+
+  button.primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .chat-hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 12px 0 0;
+  }
+
+  .suggestion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .suggestion span {
+    background: rgba(22, 135, 201, 0.20);
+    color: #9ADCF7;
+    border: 1px solid #286B8C;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+
+  .info-panel h2 {
+    margin-bottom: 10px;
+  }
+
+  .info-panel p {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin: 0 0 13px;
+  }
+
+  .api-label {
+    display: inline-block;
+    background: rgba(22, 135, 201, 0.20);
+    color: #9ADCF7;
+    border: 1px solid #286B8C;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-family: monospace;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 11px;
+  }
+
+  .api-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  footer {
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(40, 145, 190, 0.38);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding: 28px 13px;
+    }
+
+    h1 {
+      font-size: 25px;
+    }
+
+    .panel,
+    .info-panel {
+      padding: 16px;
+      border-radius: 13px;
+    }
+
+    #chat-form {
+      flex-direction: column;
+    }
+
+    button.primary {
+      min-height: 44px;
+    }
+
+    .msg {
+      max-width: 96%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+
+<body>
+<main>
+
+  <header>
+    <h1><span>👟</span> ShoeHub - SIA</h1>
+    <p class="subtitle">
+      Il marketplace dedicato al mondo delle calzature.
+      <strong>SIA</strong> è l'assistente virtuale che ti aiuta
+      a esplorare il catalogo, confrontare i prodotti e trovare
+      le informazioni che cerchi. 
+      <br/> Per ottenere risultati più pertinenti, formula domande specifiche sui prodotti, 
+      sulle caratteristiche e sui prezzi disponibili. 
+      <br/> SIA genera risposte brevi. Le richieste troppo generiche potrebbero non restituire risultati.
+      <br/>Se desideri una risposta più dettagliata, tieni presente che potrebbe essere troncata...
+    </p>
+  </header>
+
+  <div id="reset-banner"></div>
+
+  <section class="panel">
+    <h2>Chiedi a SIA</h2>
+
+    <div id="log"></div>
+
+    <form id="chat-form">
+      <textarea
+        id="message"
+        placeholder="Fai una domanda sul catalogo..."
+        aria-label="Messaggio per SIA"
+      ></textarea>
+
+      <button class="primary" type="submit">
+        Invia
+      </button>
+    </form>
+
+    <p class="chat-hint">
+      Non sai da dove iniziare? Puoi sfruttare i seguenti suggerimenti:
+    </p>
+
+    <div class="suggestion">
+      <span>Scarpe da trekking disponibili</span>
+      <span>Confronta i prodotti</span>
+      <span>Scarpe da running</span>
+      <span>Scarpe Sneaker</span>
+    </div>
+  </section>
+
+  <section class="info-panel">
+    <h2>Vuoi contribuire al catalogo?</h2>
+
+    <p>
+      Anche tu puoi proporre un nuovo prodotto a ShoeHub.
+      Le schede inviate alla piattaforma vengono sottoposte
+      a un controllo automatico prima di essere valutate.
+    </p>
+
+    <div class="api-label">POST /submit-product</div>
+
+    <p class="api-note">
+      Per inviare una proposta sono necessari un titolo e una
+      descrizione del prodotto. Puoi utilizzare strumenti come
+      Postman, curl oppure uno script Python per effettuare
+      la richiesta.
+    </p>
+  </section>
+
+  <footer>
+    ShoeHub mette a disposizione API per interagire con la
+    piattaforma. Puoi consultare il catalogo tramite SIA oppure
+    proporre nuovi prodotti attraverso l'endpoint dedicato.
+    <br>
+    ShoeHub · Assistente virtuale SIA
+  </footer>
+
+</main>
+
+<script>
+const log = document.getElementById('log');
+const resetBanner = document.getElementById('reset-banner');
+
+// --- Proof of Work ---
+async function solvePow(nonce, difficulty) {
+  const target = 1n << BigInt(256 - difficulty);
+  let solution = 0;
+
+  while (true) {
+    const input = new TextEncoder().encode(
+      nonce + ':' + solution
+    );
+
+    const hashBuffer = await crypto.subtle.digest(
+      'SHA-256',
+      input
+    );
+
+    const hashArray = new Uint8Array(hashBuffer);
+
+    let hashValue = 0n;
+
+    for (const byte of hashArray) {
+      hashValue = (hashValue << 8n) | BigInt(byte);
+    }
+
+    if (hashValue < target) {
+      return String(solution);
+    }
+
+    solution++;
+
+    if (solution % 1000 === 0) {
+      await new Promise(resolve => setTimeout(resolve, 0));
+    }
+  }
+}
+
+async function getPowSolution() {
+  const response = await fetch('/pow/challenge', {
+    method: 'GET',
+    cache: 'no-store'
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      'Impossibile avviare la verifica di sicurezza.'
+    );
+  }
+
+  const challenge = await response.json();
+
+  const solution = await solvePow(
+    challenge.nonce,
+    challenge.difficulty
+  );
+
+  return {
+    pow_token: challenge.token,
+    pow_solution: solution
+  };
+}
+
+// --- Gestione messaggi ---
+function addMessage(text, cls) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + cls;
+  div.textContent = text;
+
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+
+  return div;
+}
+
+// --- Chat ---
+const form = document.getElementById('chat-form');
+
+form.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+
+  const textarea = document.getElementById('message');
+  const message = textarea.value.trim();
+
+  if (!message) return;
+
+  addMessage(message, 'user');
+  textarea.value = '';
+
+  const sendBtn = form.querySelector('button');
+  sendBtn.disabled = true;
+
+  const pending = addMessage(
+    'SIA sta cercando nel catalogo...',
+    'bot'
+  );
+
+  try {
+    pending.textContent = 'Preparazione della richiesta...';
+
+    const pow = await getPowSolution();
+
+    pending.textContent = 'SIA sta cercando nel catalogo...';
+
+    const resp = await fetch('/chat', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: message,
+        pow_token: pow.pow_token,
+        pow_solution: pow.pow_solution
+      })
+    });
+    const data = await resp.json();
+
+    if (!resp.ok) {
+      pending.className = 'msg error';
+      pending.textContent =
+        data.error || ('Richiesta fallita (' + resp.status + ').');
+      return;
+    }
+
+    pending.textContent = data.reply || '(nessuna risposta)';
+
+  } catch (e) {
+    pending.className = 'msg error';
+    pending.textContent = 'Errore di rete: ' + e.message;
+
+  } finally {
+    sendBtn.disabled = false;
+    textarea.focus();
+  }
+});
+
+// --- Avviso di reset imminente del catalogo ---
+async function checkResetBanner() {
+  try {
+    const resp = await fetch('/reset-info');
+
+    if (!resp.ok) return;
+
+    const data = await resp.json();
+    const remaining = data.next_reset_in_s;
+
+    if (remaining !== undefined && remaining <= 120) {
+      const minutes = Math.max(0, Math.round(remaining / 60));
+
+      resetBanner.textContent =
+        'Attenzione: i prodotti inviati finora verranno rimossi ' +
+        'dal catalogo tra circa ' +
+        (minutes <= 1 ? 'un minuto' : minutes + ' minuti') + '.';
+
+      resetBanner.style.display = 'block';
+
+    } else {
+      resetBanner.style.display = 'none';
+    }
+
+  } catch (e) {
+    // Nessun avviso se l'endpoint non risponde.
+  }
+}
+
+checkResetBanner();
+setInterval(checkResetBanner, 30000);
+</script>
+
+</body>
+</html>

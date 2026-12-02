@@ -1,0 +1,22 @@
+
+# Secrets and flags
+**/.env
+**/.env.*
+**/secrets/
+**/flag.txt
+
+# Model files and generated documents
+*.gguf
+*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Operating system
+.DS_Store
+Thumbs.db
+.git_vecchia/

@@ -1,0 +1,2 @@
+Modello Qwen3-1.7B-Q4_K_M.gguf
+Da scaricare dal seguente link: https://huggingface.co/ggml-org/Qwen3-1.7B-GGUF/tree/main
